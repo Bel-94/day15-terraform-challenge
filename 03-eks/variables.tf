@@ -1,8 +1,3 @@
-# -------------------------------------------------------
-# 03-eks/variables.tf
-# Day 15 of the 30-Day Terraform Challenge
-# -------------------------------------------------------
-
 variable "aws_region" {
   description = "AWS region for the EKS cluster"
   type        = string

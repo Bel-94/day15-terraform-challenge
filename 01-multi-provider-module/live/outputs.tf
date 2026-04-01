@@ -1,7 +1,3 @@
-# -------------------------------------------------------
-# live/outputs.tf
-# -------------------------------------------------------
-
 output "primary_bucket_id" {
   description = "Primary bucket (us-east-1)"
   value       = module.multi_region_app.primary_bucket_id

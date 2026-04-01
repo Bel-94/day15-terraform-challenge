@@ -1,12 +1,3 @@
-# Deploys:
-# 1. A VPC (network)
-# 2. An EKS cluster 
-# 3. An nginx Deployment on the cluster using the Kubernetes provider
-
-# DESTROY IMMEDIATELY after confirming it works.
-
-# TIME WARNING: provisioning takes 10–15 minutes.
-
 terraform {
   required_version = ">= 1.0.0"
 
@@ -43,7 +34,6 @@ provider "aws" {
   }
 }
 
-# -------------------------------------------------------
 # Kubernetes Provider  Connects to the EKS cluster AFTER it is created.
 
 provider "kubernetes" {
@@ -85,13 +75,9 @@ module "vpc" {
   azs             = slice(data.aws_availability_zones.available.names, 0, 3)
   private_subnets = ["10.0.1.0/24", "10.0.2.0/24", "10.0.3.0/24"]
   public_subnets  = ["10.0.101.0/24", "10.0.102.0/24", "10.0.103.0/24"]
-
-  # NAT Gateway lets private subnet nodes reach the internet to pull container images without being publicly reachable
   enable_nat_gateway   = true
   single_nat_gateway   = true
   enable_dns_hostnames = true
-
-  # Required tags for EKS to discover subnets
   public_subnet_tags = {
     "kubernetes.io/role/elb" = 1
   }
@@ -113,10 +99,6 @@ module "eks" {
   vpc_id                         = module.vpc.vpc_id
   subnet_ids                     = module.vpc.private_subnets
   cluster_endpoint_public_access = true
-
-  # Managed Node Group. AWS manages the EC2 instances  they are automatically updated, replaced on failure, and drained before  termination. This is the recommended approach for
-  # most production EKS workloads.
-  
   eks_managed_node_groups = {
     default = {
       min_size       = var.node_min_size
@@ -135,7 +117,6 @@ module "eks" {
   }
 }
 
-# -------------------------------------------------------
 # Kubernetes Deployment  nginx. This resource is created AFTER the EKS cluster exists.
 
 resource "kubernetes_deployment" "nginx" {

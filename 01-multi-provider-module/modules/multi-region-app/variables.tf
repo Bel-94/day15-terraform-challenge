@@ -1,7 +1,3 @@
-# -------------------------------------------------------
-# modules/multi-region-app/variables.tf
-# -------------------------------------------------------
-
 variable "app_name" {
   description = "Application name — used to name all resources"
   type        = string

@@ -1,7 +1,3 @@
-# -------------------------------------------------------
-# 02-docker/outputs.tf
-# -------------------------------------------------------
-
 output "container_name" {
   description = "Name of the running container"
   value       = docker_container.nginx.name

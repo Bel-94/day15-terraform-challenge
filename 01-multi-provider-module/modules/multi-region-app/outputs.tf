@@ -1,7 +1,3 @@
-# -------------------------------------------------------
-# modules/multi-region-app/outputs.tf
-# -------------------------------------------------------
-
 output "primary_bucket_id" {
   description = "ID of the primary region bucket"
   value       = aws_s3_bucket.primary.id
